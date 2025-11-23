@@ -1,0 +1,70 @@
+/* Basic styling for the slider */
+.slider-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;  /* Hide overflowing slides */
+  margin: 20px auto;
+  max-width: 1200px;  /* Optional: Limit width on large screens */
+}
+
+.slider-wrapper {
+  display: flex;
+  transition: transform 0.5s ease-in-out;  /* Smooth sliding transition */
+}
+
+.slide {
+  flex: 0 0 auto;  /* Don't grow or shrink, just take the specified width */
+  box-sizing: border-box;  /* Include padding in width calculation */
+  padding: 10px;  /* Space around cards */
+}
+
+.card {
+  background-color: #f0f0f0;  /* Light background for cards */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  height: 200px;  /* Fixed height for cards */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  /* Subtle shadow */
+}
+
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);  /* Semi-transparent background */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  z-index: 10;  /* Ensure buttons are above slides */
+  font-size: 16px;
+}
+
+.prev-button {
+  left: 10px;
+}
+
+.next-button {
+  right: 10px;
+}
+
+/* Responsive adjustments via media queries (optional fine-tuning) */
+@media (max-width: 768px) {
+  .slide {
+    padding: 5px;  /* Reduce padding on smaller screens */
+  }
+  
+  .card {
+    height: 150px;  /* Smaller card height on mobile */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .card {
+    height: 180px;  /* Medium card height on tablet */
+  }
+}

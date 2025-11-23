@@ -10,6 +10,7 @@ import Footer from './components/Footer';
 import ContactForm from './components/ContactForm';
 import Education from './components/Education';
 import { Toaster} from "sonner";
+import CardSlider from './components/CardSlider';
 
 const App = () => {
   return (
@@ -28,6 +29,9 @@ const App = () => {
             <About />
           </section>
           {/* <About /> */}
+          <section id="gallery" className="">
+            <CardSlider />
+          </section>
           <Tech />
           {/* <Education/> */}
           <section id="education" className="scroll-mt-40">

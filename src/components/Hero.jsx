@@ -1,5 +1,6 @@
 import { HERO_CONTENT } from "../constants";
-import profilePic from "../assets/p_pic.png";
+// import profilePic from "../assets/p_pic.png";
+import profilePic from "../assets/profile_pic2.png";
 import { color, motion } from "framer-motion";
 import { Toaster, toast } from "sonner";
 
