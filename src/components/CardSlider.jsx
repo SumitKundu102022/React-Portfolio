@@ -2,79 +2,87 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import designer from "../assets/gallery/designer.jpg";
-import animation from "../assets/gallery/designer.jpg";
-import developer from "../assets/gallery/developer.jpg";
-import editor from "../assets/gallery/editor.jpg";
-import gamer from "../assets/gallery/gamer.jpg";
-import marketer from "../assets/gallery/marketer.jpg";
+import interview from "../assets/gallery/Amazon.jpg";
+import hackathonTwo from "../assets/gallery/Hack.jpg";
+import gfg from "../assets/gallery/GFG.jpg";
+import hackathonOne from "../assets/gallery/IIT_Dhanbad.jpg";
+import development from "../assets/gallery/React.js.png";
 import { FaLinkedin } from "react-icons/fa";
+import { FaCode } from "react-icons/fa";
+import { FaYoutube } from "react-icons/fa";
 
 // Updated card data to match the provided image
 const cards = [
   {
     id: 1,
-    image: animation, // Placeholder for image
-    category: "ANIMATION",
-    title: "Micro Animation Designs",
+    image: interview, // Placeholder for image
+    category: "In Person Interview",
+    title:
+      "Attended an In-Person Interview: Software Development Engineer with Amazon",
     description:
-      "The small animations and interactions that make a big difference in user experience and how to implement them effectively in your designs.",
+      "I want to share my Amazon interview experience from 18 December 2025 and the lessons I took away from it.",
     author: {
-      name: "David Park",
-      role: "12 June 2025",
-      avatar: <FaLinkedin />, // Placeholder for avatar
+      name: "Bangalore, India",
+      role: "18 December 2025",
+      avatar: <FaLinkedin />,
     },
+    link: "https://www.linkedin.com/posts/sumit-kundu-10b01d02_amazoninterview-interviewexperience-learningjourney-activity-7409470613284851712-tvP5?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD3oWPUBni2Di-XUqjSpTI1bIJyiufwLj9Y",
   },
   {
     id: 2,
-    image: gamer, // Placeholder for image
-    category: "DESIGN",
-    title: "Modern UI Trends for 2025",
+    image: hackathonOne, // Placeholder for image
+    category: " Hackathon",
+    title: "Hackfest '24 - IIT Dhanbad Hackathon",
     description:
-      "Explore the latest user interface design trends that are shaping the digital landscape this year. From neuromorphism to glassmorphism and beyond.",
+      "I am thrilled to announce that our team, Access Denied, participated in a 36-hour nationwide hackathon organized by IIT Dhanbad.",
     author: {
-      name: "Alex Smith",
-      role: "UI Designer",
+      name: "Dhanbad, India",
+      role: "10 May 2024",
       avatar: <FaLinkedin />, // Placeholder for avatar
     },
+    link: "https://www.linkedin.com/posts/iamsrinjoydas_connections-codefusion-hackfest24-ugcPost-7197103714497675265-P0Xm?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD3oWPUBni2Di-XUqjSpTI1bIJyiufwLj9Y",
   },
   {
     id: 3,
-    image: developer, // Placeholder for image
-    category: "DEVELOPMENT",
-    title: "Best Frontend Frameworks",
+    image: hackathonTwo, // Placeholder for image
+    category: "Hackathon",
+    title: "HackByte 2.0 - BitByte TPC at IIIT Jabalpur",
     description:
-      "A comprehensive comparison of the most popular frontend frameworks and libraries that developers are using to build modern web applications.",
+      " We wrapped up an electrifying 36-hour experience at HackByte 2.0 hosted by BitByte TPC at IIIT Jabalpur! 💡 Our team 'Code Hack' had an incredible time",
     author: {
-      name: "Jessica Chen",
-      role: "Developer",
+      name: "Jabalpur, India",
+      role: "5 April 2024",
       avatar: <FaLinkedin />, // Placeholder for avatar
     },
+    link: "https://www.linkedin.com/posts/sumit-kundu-10b01d02_hackathonexperience-innovation-teamwork-activity-7184220808259522562-SSsI?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD3oWPUBni2Di-XUqjSpTI1bIJyiufwLj9Y",
   },
   {
     id: 4,
-    image: editor, // Placeholder for image
-    category: "UX RESEARCH",
-    title: "Understanding User Journeys",
+    image: gfg, // Placeholder for image
+    category: "DSA",
+    title: "Data Structures & Algorithms Self-Paced Course",
     description:
-      "Mapping out user journeys is essential for creating intuitive and effective product experiences. Learn how to do it right.",
+      "I have completed The GeeksforGeeks DSA Self-Paced Course is an online program designed and taught by Sandeep Jain.",
     author: {
-      name: "Michael Green",
-      role: "UX Researcher",
-      avatar: <FaLinkedin />, // Placeholder for avatar
+      name: "Sandeep Jain",
+      role: "Instructor",
+      avatar: <FaCode />, // Placeholder for avatar
     },
+    link: "https://www.geeksforgeeks.org/courses/placement-360-cip-complete-tech-interview",
   },
   {
     id: 5,
-    image: marketer, // Placeholder for image
-    category: "UX RESEARCH",
-    title: "Understanding User Journeys",
+    image: development, // Placeholder for image
+    category: "Development",
+    title: "React.js Crash Course",
     description:
-      "Mapping out user journeys is essential for creating intuitive and effective product experiences. Learn how to do it right.",
+      "I have completed the React.js Crash Course, which is a comprehensive and fast-paced introduction to React.js, a popular JavaScript library for building user interfaces.",
     author: {
-      name: "Michael Green",
-      role: "UX Researcher",
-      avatar: <FaLinkedin />, // Placeholder for avatar
+      name: "Code step by step",
+      role: "Instructor",
+      avatar: <FaYoutube />, // Placeholder for avatar
     },
+    link: "https://www.youtube.com/watch?v=LuNPCSNr-nE&t=6s",
   },
   // {
   //   id: 6,
@@ -139,6 +147,13 @@ const CardSlider = () => {
 
   // Adjust `translateX` based on current number of visible cards
   const translateXValue = `-${currentIndex * (100 / visibleCardsCount)}%`;
+
+  const handleReadMore = (cardId) => {
+    const card = cards.find((c) => c.id === cardId);
+    if (card) {
+      window.open(card.link, '_blank');
+    }
+  };
 
   return (
     // 1. **Change the wrapper class:** Use `xl:px-0` to remove the horizontal padding on extra-large screens
@@ -207,7 +222,8 @@ const CardSlider = () => {
                         </p>
                       </div>
                     </div>
-                    <button className="bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold py-2 px-4 rounded-full transition-colors duration-300">
+                    <button className="bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold py-2 px-4 rounded-full transition-colors duration-300"
+                      onClick={() => { handleReadMore(card.id) }}>
                       Read More
                     </button>
                   </div>

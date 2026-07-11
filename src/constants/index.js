@@ -306,7 +306,7 @@ export const PROJECTS = [
 ];
 
 export const CONTACT = {
-  address: "Sunrise Tower, Flat G D, Nawadhi, Dhanbad,Jharkhand IN 828130 ",
-  phoneNo: "+91 6299871682",
+  address: "Sunrise Tower, Flat G D, Nawadhi, Dhanbad,Jharkhand IN 8281XX",
+  phoneNo: "+91 629987XXXX",
   email: "sumitkundu10012001@gmail.com",
 };

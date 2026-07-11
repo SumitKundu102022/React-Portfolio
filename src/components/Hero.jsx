@@ -1,6 +1,6 @@
 import { HERO_CONTENT } from "../constants";
 // import profilePic from "../assets/p_pic.png";
-import profilePic from "../assets/profile_pic2.png";
+import profilePic from "../assets/profilePic.png";
 import { color, motion } from "framer-motion";
 import { Toaster, toast } from "sonner";
 
@@ -53,7 +53,7 @@ const Hero = () => {
               }}
               className="bg-gradient-to-r from-pink-300 via-slate-500 to-purple-500 bg-[length:200%_200%] bg-clip-text text-3xl lg:text-4xl tracking-tight text-transparent"
             >
-              Full Stack Developer
+              Software Engineer
             </motion.span>
 
             <motion.p

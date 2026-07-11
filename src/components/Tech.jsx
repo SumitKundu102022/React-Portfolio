@@ -8,6 +8,8 @@ import { TbBrandNextjs } from 'react-icons/tb';
 import { GrMysql } from "react-icons/gr";
 import { motion } from "framer-motion";
 import { TbBrandFramerMotion } from "react-icons/tb";
+import { FaJava } from "react-icons/fa";
+import { SiSelenium } from "react-icons/si";
 
 
 const iconVariants = (duration) => ({
@@ -41,12 +43,30 @@ const Tech = () => {
         className="flex flex-wrap items-center justify-center gap-4"
       >
         <motion.div
+          variants={iconVariants(5)}
+          initial="initial"
+          animate="animate"
+          className="rounded-2xl border-4 border-neutral-800 p-4"
+        >
+          <FaJava className="text-7xl text-sky-700" title="Java" />
+        </motion.div>
+
+        <motion.div
+          variants={iconVariants(1)}
+          initial="initial"
+          animate="animate"
+          className="rounded-2xl border-4 border-neutral-800 p-4"
+        >
+          <SiSelenium className="text-7xl text-green-500" title="Selenium" />
+        </motion.div>
+
+        <motion.div
           variants={iconVariants(2.5)}
           initial="initial"
           animate="animate"
           className="rounded-2xl border-4 border-neutral-800 p-4"
         >
-          <RiReactjsLine className="text-7xl text-cyan-400" title='React' />
+          <RiReactjsLine className="text-7xl text-cyan-400" title="React" />
         </motion.div>
 
         <motion.div
@@ -56,7 +76,7 @@ const Tech = () => {
           className="rounded-2xl border-4 border-neutral-800 p-4"
         >
           {/* <TbBrandNextjs className="text-7xl" /> */}
-          <TbBrandCpp className="text-7xl" title='C++'/>
+          <TbBrandCpp className="text-7xl" title="C++" />
         </motion.div>
 
         <motion.div
@@ -65,7 +85,7 @@ const Tech = () => {
           animate="animate"
           className="rounded-2xl border-4 border-neutral-800 p-4"
         >
-          <SiMongodb className="text-7xl text-green-500" title='MongoDB'/>
+          <SiMongodb className="text-7xl text-green-500" title="MongoDB" />
         </motion.div>
 
         <motion.div
@@ -74,7 +94,7 @@ const Tech = () => {
           animate="animate"
           className="rounded-2xl border-4 border-neutral-800 p-4"
         >
-          <SiExpress className="text-7xl text-gray-400" title='Express'/>
+          <SiExpress className="text-7xl text-gray-400" title="Express" />
         </motion.div>
 
         <motion.div
@@ -83,7 +103,7 @@ const Tech = () => {
           animate="animate"
           className="rounded-2xl border-4 border-neutral-800 p-4"
         >
-          <FaNodeJs className="text-7xl text-green-500" title='Node.js' />
+          <FaNodeJs className="text-7xl text-green-500" title="Node.js" />
         </motion.div>
 
         <motion.div
@@ -93,7 +113,10 @@ const Tech = () => {
           className="rounded-2xl border-4 border-neutral-800 p-4"
         >
           {/* <GrMysql className="text-7xl text-blue-700" /> */}
-          <TbBrandFramerMotion className="text-7xl text-rose-500"  title='Framer Motion'/>
+          <TbBrandFramerMotion
+            className="text-7xl text-rose-500"
+            title="Framer Motion"
+          />
         </motion.div>
 
         <motion.div
@@ -102,9 +125,8 @@ const Tech = () => {
           animate="animate"
           className="rounded-2xl border-4 border-neutral-800 p-4"
         >
-          <SiPostman className="text-7xl text-orange-500" title='Postman'/>
+          <SiPostman className="text-7xl text-orange-500" title="Postman" />
         </motion.div>
-        
       </motion.div>
     </div>
   );
