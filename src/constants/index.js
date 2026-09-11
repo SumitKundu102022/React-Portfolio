@@ -55,14 +55,39 @@ export const EDUCATIONS = [
 ];
 
 export const EXPERIENCES = [
- {
+  {
+    year: "Feb 2025 - Present",
+    role: "Programmer Analyst Trainee",
+    company: "Cognizant Technology Solutions",
+    description: `Working on full-stack web application development using modern technologies and AI-driven solutions. Building responsive and scalable applications with React and Next.js, developing robust backend services and APIs using Node.js, and integrating Generative AI and LLM-based capabilities into applications. Contributing across the complete development lifecycle, from designing user interfaces and implementing backend logic to integrating AI workflows and optimizing application performance.`,
+    technologies: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "TypeScript",
+      "JavaScript",
+      "Generative AI",
+      "LLMs",
+      "AI Agents",
+      "RAG",
+      "LangChain",
+      "Vector Databases",
+      "REST APIs",
+      "PostgreSQL",
+      "MongoDB",
+      "Docker",
+      "AWS",
+      "Git",
+      "CI/CD",
+    ],
+  },
+  {
     year: "Aug 2024 - Oct 2024",
     role: "Summer Training Programme 2024",
     company: "Ardent Computech Pvt. Ltd.",
     description: `Gained hands-on experience in developing supervised and unsupervised machine learning models using techniques like Linear Regression, Decision Trees, and K-Means. Explored cloud infrastructure by working with AWS services such as EC2, S3, RDS, Lambda, and IAM, culminating in the successful completion of a cloud-based project.`,
     technologies: ["Python", "Machine Learning", "AWS"],
-}
-,
+  },
   {
     year: "Jan 2024 - Feb 2024",
     role: "Full Stack Developer Intern",
