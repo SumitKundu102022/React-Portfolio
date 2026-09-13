@@ -12,5 +12,25 @@ export default {
       },
     },
   },
+  theme: {
+    extend: {
+      keyframes: {
+        toastIn: {
+          "0%": {
+            opacity: "0",
+            transform: "translate(-50%, 30px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translate(-50%, 0)",
+          },
+        },
+      },
+
+      animation: {
+        toastIn: "toastIn 0.5s ease-out",
+      },
+    },
+  },
   plugins: [],
 };
