@@ -1,30 +1,57 @@
 import { useEffect, useState } from "react";
 import { MdOutlineFiberNew } from "react-icons/md";
 
-const NEW_PORTFOLIO_URL = "https://sumit-3d-rebuild.preview.emergentagent.com/";
+const NEW_PORTFOLIO_URL = import.meta.env.VITE_NEW_PORTFOLIO_URL;
+
+const SESSION_KEY = import.meta.env.VITE_Session_Storage_Key;
+const EXPIRY_TIME = parseInt(import.meta.env.VITE_Expiry_Time);
 
 export default function PortfolioRedirectToast() {
   const [showToast, setShowToast] = useState(false);
 
   useEffect(() => {
-    const alreadyShown = localStorage.getItem("portfolioRedirectToast");
+    const storedSession = sessionStorage.getItem(SESSION_KEY);
 
-    if (!alreadyShown) {
-      const timer = setTimeout(() => {
-        setShowToast(true);
-      }, 1000);
+    if (storedSession) {
+      try {
+        const session = JSON.parse(storedSession);
 
-      return () => clearTimeout(timer);
+        if (session.expiry > Date.now()) {
+          return;
+        }
+
+        sessionStorage.removeItem(SESSION_KEY);
+      } catch {
+        sessionStorage.removeItem(SESSION_KEY);
+      }
     }
+
+    const timer = setTimeout(() => {
+      setShowToast(true);
+    }, 1000);
+
+    return () => clearTimeout(timer);
   }, []);
 
+  const saveSession = () => {
+    const session = {
+      token: crypto.randomUUID(),
+      expiry: Date.now() + EXPIRY_TIME,
+    };
+
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  };
+
   const handleVisit = () => {
-    localStorage.setItem("portfolioRedirectToast", "true");
-    window.location.href = NEW_PORTFOLIO_URL;
+    saveSession();
+
+    if (NEW_PORTFOLIO_URL) {
+      window.location.href = NEW_PORTFOLIO_URL;
+    }
   };
 
   const handleCancel = () => {
-    localStorage.setItem("portfolioRedirectToast", "true");
+    saveSession();
     setShowToast(false);
   };
 
@@ -46,19 +73,17 @@ export default function PortfolioRedirectToast() {
         animate-[toastIn_0.5s_ease-out]
       "
     >
-      {/* Message */}
       <div className="flex items-center gap-3">
-        {/* Icon */}
         <MdOutlineFiberNew
           className="
             flex h-11 w-11 shrink-0 items-center justify-center
             rounded-xl
-             text-[#07effe]
-             bg-white/10
-            text-xl"
+            bg-white/10
+            text-[#07effe]
+            text-xl
+          "
         />
 
-        {/* Text */}
         <div>
           <h3 className="text-sm font-semibold">
             Explore the beta version of our new website
@@ -70,7 +95,6 @@ export default function PortfolioRedirectToast() {
         </div>
       </div>
 
-      {/* Buttons */}
       <div className="mt-4 flex gap-2">
         <button
           onClick={handleVisit}
