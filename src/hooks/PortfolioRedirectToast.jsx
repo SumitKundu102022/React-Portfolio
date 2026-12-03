@@ -33,6 +33,7 @@ export default function PortfolioRedirectToast() {
   }, []);
 
   const saveSession = () => {
+    console.log(EXPIRY_TIME);
     const session = {
       token: crypto.randomUUID(),
       expiry: Date.now() + EXPIRY_TIME,
@@ -45,6 +46,7 @@ export default function PortfolioRedirectToast() {
     saveSession();
 
     if (NEW_PORTFOLIO_URL) {
+      console.log("Redirecting to new portfolio:", NEW_PORTFOLIO_URL);
       window.location.href = NEW_PORTFOLIO_URL;
     }
   };
