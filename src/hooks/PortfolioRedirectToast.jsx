@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { MdOutlineFiberNew } from "react-icons/md";
 
 const NEW_PORTFOLIO_URL = import.meta.env.VITE_NEW_PORTFOLIO_URL;
-
 const SESSION_KEY = import.meta.env.VITE_Session_Storage_Key;
 const EXPIRY_TIME = parseInt(import.meta.env.VITE_Expiry_Time);
 
